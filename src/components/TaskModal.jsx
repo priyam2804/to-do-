@@ -50,7 +50,7 @@ export default function TaskModal({ todo, onClose, onUpdate, onDelete }) {
 
   const addSubtask = () => {
     if (newSubtask.trim()) {
-      setSubtasks([...subtasks, { id: Date.now().toString(), title: newSubtask.trim(), completed: false }]);
+      setSubtasks([...subtasks, { id: `${Date.now().toString(36)}-${Math.random().toString(36).substr(2)}`, title: newSubtask.trim(), completed: false }]);
       setNewSubtask('');
     }
   };

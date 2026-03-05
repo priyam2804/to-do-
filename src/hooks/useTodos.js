@@ -24,7 +24,9 @@ export function useTodos() {
         const parsed = JSON.parse(stored);
         return { ...defaultState, ...parsed, filters: { ...defaultState.filters, ...(parsed.filters || {}) } };
       }
-    } catch (e) {}
+    } catch (e) {
+      console.warn('Failed to parse localStorage state, using defaults:', e);
+    }
     return defaultState;
   });
 
@@ -76,7 +78,7 @@ export function useTodos() {
       ...prev,
       todos: prev.todos.map(todo =>
         todo.id === id
-          ? { ...todo, completed: !todo.completed, status: !todo.completed ? 'done' : 'todo', updatedAt: new Date().toISOString() }
+          ? { ...todo, completed: !todo.completed, status: todo.completed ? 'todo' : 'done', updatedAt: new Date().toISOString() }
           : todo
       ),
     }));
